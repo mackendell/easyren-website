@@ -331,31 +331,19 @@ h3 {
 .steps li h3 {
   margin-bottom: 0.4rem;
 }
-/* Home: owner reviews */
+/* Home: owner review */
 .said {
   padding-block: var(--s6);
 }
-.said__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 1.25rem;
-  margin-top: 2rem;
-}
 .said figure {
-  background: var(--color-card);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--r);
-  padding: 1.6rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-.said figure:first-child {
-  grid-row: span 3;
   background: var(--color-navy);
   color: var(--color-on-dark);
-  border: 0;
+  border-radius: var(--r);
+  padding: 1.6rem;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
   font-size: clamp(1.4rem, 2.6vw, 2.1rem);
   line-height: 1.3;
 }
@@ -373,10 +361,6 @@ h3 {
 }
 .said figcaption b {
   display: block;
-}
-.said .res {
-  color: var(--color-accent-deep);
-  font-weight: 600;
 }
 /* Rent estimate section and form */
 .ask {
@@ -510,7 +494,6 @@ footer address {
 @media (max-width: 760px) {
   .hero__row,
   .handle .wrap,
-  .said__grid,
   .ask .wrap,
   .steps ol {
     grid-template-columns: minmax(0, 1fr);
@@ -640,27 +623,12 @@ footer address {
   margin: 0;
   font-weight: 600;
 }
-.three {
-  padding-block: var(--s6);
-}
-.three ol {
-  list-style: none;
-  padding: 0;
-  margin-top: 1.75rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-}
-.three li {
-  border-top: 3px solid var(--color-ink);
-  padding-top: 1rem;
-}
-.three h3 {
-  margin-bottom: 0.4rem;
-}
-/* How it works: case studies */
+/* Home: case studies */
 .cases {
   padding-block: var(--s6);
+}
+.cases + .said {
+  padding-top: 0;
 }
 .cases article {
   display: grid;
@@ -886,15 +854,11 @@ figcaption b {
 }
 @media (max-width: 760px) {
   .lead,
-  .cases article,
-  .three ol {
+  .cases article {
     grid-template-columns: minmax(0, 1fr);
   }
   .cases article:nth-of-type(even) > img {
     order: 0;
-  }
-  .three ol {
-    gap: 1.5rem;
   }
   .handle .faces img {
     aspect-ratio: 1;

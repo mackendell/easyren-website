@@ -14,14 +14,14 @@ Open http://localhost:8000. Links start with `/`, so opening a file directly wil
 
 | Path | What |
 | --- | --- |
-| `index.html` | Home |
-| `property-management/` | How it works, with case studies |
+| `index.html` | Home, with how it works and case studies |
 | `properties/` | List of properties |
 | `properties/<slug>/` | One page per property |
 | `property-investment-malaysia/` | Investor guide, with inline SVG charts |
 | `about/`, `contact/` | Company and contact pages |
 | `terms-of-service/`, `privacy-policy/`, `notis-privasi/` | Legal pages. `notis-privasi` is the privacy notice in Malay |
 | `css/style.css` | All styles. Colours are variables in `:root` |
+| `.htaccess` | 404 page, and redirects from old addresses. Not used by the test copy |
 | `js/main.js` | Header, photo viewer, rent estimate form |
 | `js/analytics.js` | Tracking. Runs on easyren.com.my only |
 | `img/homes/` | Main photo of each property, `<slug>-<width>.webp` |

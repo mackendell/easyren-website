@@ -1,1 +1,3 @@
 ErrorDocument 404 /404.html
+# How it works is now part of the home page
+RedirectMatch 301 ^/property-management(/.*)?$ https://easyren.com.my/

@@ -20,7 +20,7 @@ Easyren does not offer renovation services.
 
 ## Pages
 
-- [How it works](https://easyren.com.my/property-management/): how the service works, with case studies
+- [Home](https://easyren.com.my/): how the service works, with case studies
 - [Properties](https://easyren.com.my/properties/): some of the properties under management
 - [About](https://easyren.com.my/about/): the company
 - [Contact](https://easyren.com.my/contact/): estimate form, phone and office
