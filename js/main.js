@@ -112,6 +112,45 @@
   });
 })();
 
+// Investor guide: marks the section being read in the list beside the text.
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  if (!links.length) return;
+  var heads = links.map(function (a) {
+      return document.getElementById(a.hash.slice(1));
+    }),
+    box = document.querySelector('.toc > div'),
+    now = null,
+    waiting = false;
+  function mark() {
+    waiting = false;
+    var next = null;
+    heads.forEach(function (h, i) {
+      // 140px: just below the header, where a clicked heading lands
+      if (h.getBoundingClientRect().top <= 140) next = links[i];
+    });
+    if (next === now) return;
+    if (now) now.removeAttribute('aria-current');
+    if (next) {
+      next.setAttribute('aria-current', 'true');
+      // On short screens the list itself scrolls: keep the marked link in view
+      var a = next.getBoundingClientRect(),
+        b = box.getBoundingClientRect();
+      if (a.top < b.top) box.scrollTop -= b.top - a.top;
+      if (a.bottom > b.bottom) box.scrollTop += a.bottom - b.bottom;
+    }
+    now = next;
+  }
+  function queue() {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(mark);
+  }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  mark();
+})();
+
 // Footer year: the visitor's current year, never older than the year written in the page.
 (function () {
   var el = document.getElementById('year'),

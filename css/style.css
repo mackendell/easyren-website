@@ -1059,7 +1059,7 @@ figcaption b {
   background: var(--color-card);
   border-color: var(--color-frost-edge);
   box-shadow:
-    0 8px 28px var(--color-lift),
+    0 2px 10px var(--color-lift),
     inset 0 1px 0 var(--color-frost-edge);
 }
 .floats .top__logo {
@@ -1272,4 +1272,59 @@ body:not(.home) main {
   font-size: 1.2rem;
   line-height: 1.45;
   font-weight: 500;
+}
+/* Investor guide: list of sections beside the text. Hidden when the screen has no room for it */
+.toc {
+  display: none;
+}
+@media (min-width: 67rem) {
+  /* List and text together are 62rem wide, the same as the floating header */
+  .prose:has(> .toc) {
+    position: relative;
+    left: calc(6.5rem + var(--gutter));
+  }
+  .prose > .toc {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    width: calc(13rem + var(--gutter));
+    margin: 0;
+    padding-block: clamp(2rem, 5vw, 4rem) var(--s6);
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+  .toc > div {
+    position: sticky;
+    top: 6rem;
+    max-height: calc(100vh - 7.5rem);
+    overflow-y: auto;
+  }
+  .toc p {
+    font-weight: 600;
+    padding: 0 0 0.5rem 0.9rem;
+  }
+  .toc ul {
+    list-style: none;
+    padding: 0;
+  }
+  .toc a {
+    display: block;
+    padding: 0.4rem 0.5rem 0.4rem 0.9rem;
+    border-left: 2px solid var(--color-rule);
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+  .toc a:hover {
+    color: var(--color-ink);
+  }
+  .toc a:focus-visible {
+    outline-offset: -2px;
+  }
+  .toc a[aria-current] {
+    border-color: var(--color-accent);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
 }
