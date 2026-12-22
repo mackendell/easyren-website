@@ -62,4 +62,4 @@ Find every copy first: `grep -rn "text to change" --include='*.html' --include='
 
 ## Publishing
 
-Each push to `main` updates the test copy at https://mackendell.github.io/easyren-website/. The workflow adds the `/easyren-website` prefix to links and hides the copy from search engines. Do not do either in the source files.
+Each push to `main` updates the test copy at https://mackendell.github.io/easyren/. The workflow adds the `/easyren` prefix to links and hides the copy from search engines. Do not do either in the source files.
