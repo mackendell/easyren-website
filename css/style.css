@@ -46,6 +46,14 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font: 400 1.0625rem/1.55 var(--font-body);
+  /* Short pages: main grows so the footer stays at the bottom of the screen */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+main {
+  flex: 1 0 auto;
 }
 img {
   display: block;
