@@ -871,6 +871,19 @@ figcaption b {
 .prose a {
   overflow-wrap: anywhere;
 }
+/* 404 page: message in the middle of the space above the footer */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.not-found h1 {
+  max-width: none;
+}
+.not-found .prose {
+  padding-block: 2rem;
+}
 @media (max-width: 760px) {
   .lead,
   .cases article,
